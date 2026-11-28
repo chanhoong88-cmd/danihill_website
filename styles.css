@@ -473,3 +473,8 @@ img{height:auto}
 .consent-note{grid-column:1/-1;margin:2px 0 0;font-size:12.5px;line-height:1.6;color:rgba(248,245,239,.62)}
 .consent-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .form-light .consent-note{color:var(--ink-3)}
+
+/* Planning guides on main pages, and the link back from each post */
+.guides-intro{max-width:62ch;font-size:17px;color:var(--ink-2);margin:18px 0 0}
+.guides-intro a,.post-next a{color:var(--gold-dk);text-decoration:underline;text-underline-offset:3px}
+.post-next{margin:40px 0;padding:20px 24px;border-left:3px solid var(--gold-dk);background:rgba(0,0,0,.03)}

@@ -69,12 +69,12 @@
     },
     {
       "source": "/garden-weddings",
-      "destination": "/gallery#weddings",
+      "destination": "/weddings",
       "permanent": true
     },
     {
       "source": "/garden-wedding",
-      "destination": "/gallery#weddings",
+      "destination": "/weddings",
       "permanent": true
     },
     {
