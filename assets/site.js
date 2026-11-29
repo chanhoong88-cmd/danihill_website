@@ -7,7 +7,7 @@
   // Paste your Google Tag Manager container ID here (e.g. 'GTM-XXXXXXX') once the
   // container has been cleaned of the old Wix page-load conversion tags.
   var GTM_ID = 'GTM-PSR5GD2Z';
-  var WHATSAPP = '601162265257';
+  var WHATSAPP = '60193202093';
   var ENDPOINT = '/api/enquiry';
 
   var w = window, d = document;
@@ -230,7 +230,7 @@
         .catch(function () {
           clearTimeout(timer);
           btn.disabled = false; btn.textContent = label;
-          show(status, 'Sorry, your enquiry could not be sent just now. Please try again, or message us on WhatsApp at 011-6226 5257.', 'error');
+          show(status, 'Sorry, your enquiry could not be sent just now. Please try again, or message us on WhatsApp at 019-320 2093.', 'error');
         });
     });
   }

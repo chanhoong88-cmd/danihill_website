@@ -141,7 +141,7 @@ function shell(inner) {
   return `<div style="background:#F8F5EF;padding:32px 16px;font-family:Helvetica,Arial,sans-serif"><div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #E5DFD4;padding:36px 32px">
 <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:6px;color:#262626">DANI HILL</div>
 <div style="font-size:10px;letter-spacing:3px;color:#8D8880;margin:6px 0 28px">AN ACCEL COLLECTION ESTATE</div>${inner}
-<p style="font-size:12px;color:#8D8880;margin-top:32px;border-top:1px solid #EFEAE1;padding-top:16px">Dani Hill · Gohtong Jaya, Genting Highlands, Pahang · WhatsApp 011-6226 5257</p></div></div>`;
+<p style="font-size:12px;color:#8D8880;margin-top:32px;border-top:1px solid #EFEAE1;padding-top:16px">Dani Hill · Gohtong Jaya, Genting Highlands, Pahang · WhatsApp 019-320 2093</p></div></div>`;
 }
 async function sendMail(to, subject, html, replyTo) {
   const key = process.env.RESEND_API_KEY, from = process.env.MAIL_FROM;
@@ -164,7 +164,7 @@ async function sendEmails(type, id, vals) {
 <p style="font-size:12px;letter-spacing:2px;color:#8A7243;margin:24px 0 8px">YOUR DETAILS</p>
 <table style="border-collapse:collapse">${detailRows(type, vals)}</table>
 <p style="font-size:13px;color:#6B6862;margin-top:20px">Reference: <b>${id}</b></p>
-<p style="font-size:14px;color:#4A4844;line-height:1.6">If anything above needs changing, simply reply to this email or message us on WhatsApp at 011-6226 5257.</p>`);
+<p style="font-size:14px;color:#4A4844;line-height:1.6">If anything above needs changing, simply reply to this email or message us on WhatsApp at 019-320 2093.</p>`);
     tasks.push(sendMail(vals.email, `${SUBJECT[type]} · ${id}`, html, process.env.NOTIFY_EMAIL ? process.env.NOTIFY_EMAIL.split(',')[0].trim() : undefined)
       .then((ok) => { out.confirm = ok; }).catch(() => {}));
   }
