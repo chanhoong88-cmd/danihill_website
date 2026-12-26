@@ -162,11 +162,26 @@
     a.setAttribute('data-cta', stayBook ? 'stay_booking' : kind + '_enquiry'); a.setAttribute('data-loc', 'floating_enquire');
     d.body.appendChild(a);
     setTimeout(function () { a.classList.add('in'); }, 900);
-    // Hide it while the enquiry form itself is on screen, except on stay pages where booking is the main action.
-    var sec = d.getElementById('enquire');
-    if (!stayBook && sec && w.IntersectionObserver) new IntersectionObserver(function (es) {
-      a.classList.toggle('away', es[0].isIntersecting);
-    }, { threshold: 0.15 }).observe(sec);
+    // Hide the floating button while the hero or enquiry form is on screen, so it does not cover those CTAs.
+    if (w.IntersectionObserver) {
+      var watch = [];
+      var hero = d.querySelector('.hero');
+      var sec = d.getElementById('enquire');
+      if (hero) watch.push(hero);
+      if (sec) watch.push(sec);
+      if (watch.length) {
+        var visible = [];
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (entry) {
+            var i = visible.indexOf(entry.target);
+            if (entry.isIntersecting && i === -1) visible.push(entry.target);
+            if (!entry.isIntersecting && i !== -1) visible.splice(i, 1);
+          });
+          a.classList.toggle('away', visible.length > 0);
+        }, { threshold: 0.15 });
+        watch.forEach(function (el) { io.observe(el); });
+      }
+    }
   }
 
   // ---- Floating WhatsApp button (every page) ---------------------------------------
