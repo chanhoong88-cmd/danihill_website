@@ -45,9 +45,11 @@ Replies to the confirmation email go to the first `NOTIFY_EMAIL` address.
 | `generate_lead` | Any form saved (all form types) | form_type, lead_source |
 | `whatsapp_click` | Any WhatsApp link clicked | cta_location, wa_type |
 | `brochure_download` | Rates and packages link opened | file_name, cta_location |
+| `stay_booking_click` | Direct overnight-stay booking link opened | cta_location, residence |
 
-Clicks, WhatsApp clicks and brochure opens are engagement signals only. A WhatsApp click does not mean
-a conversation happened, and a viewing request is not an attended viewing.
+Clicks, WhatsApp clicks, brochure opens and booking-link opens are engagement signals only. A WhatsApp
+click does not mean a conversation happened, a viewing request is not an attended viewing, and a
+booking-link click is not a confirmed overnight stay.
 
 ## 3. Google Tag Manager
 1. Clean the existing container (GTM-PSR5GD2Z) first. Remove or pause any conversion tags that fire on

@@ -122,13 +122,30 @@
     });
   }
 
+  // ---- Direct booking links keep campaign tags from this visit ----------------------
+  var BOOKING = 'https://booknow.accelgroup.asia/book';
+  function bookingHref(base) {
+    var url;
+    try { url = new URL(base || BOOKING, location.href); } catch (e) { return base || BOOKING; }
+    var attr = attribution();
+    ATTR_KEYS.forEach(function (k) {
+      if (!url.searchParams.get(k) && attr[k]) url.searchParams.set(k, attr[k]);
+    });
+    return url.toString();
+  }
+  function tagBookingLinks() {
+    d.querySelectorAll('a[href*="booknow.accelgroup.asia/book"]').forEach(function (a) {
+      a.href = bookingHref(a.getAttribute('href'));
+    });
+  }
+
   // ---- What this page is about: wedding, corporate or stay ----------------------------
   function pageKind() {
     var f = d.querySelector('form[data-form="corporate"],form[data-form="stay"],form[data-form="wedding"]');
     if (f) return f.getAttribute('data-form');
     var p = location.pathname;
     if (/corporate|team-building|retreat|offsite|leadership|embassy|diplomatic/.test(p)) return 'corporate';
-    if (/residences/.test(p)) return 'stay';
+    if (/residences|private-villa|family-gathering|things-to-do-near-gohtong|group-stay/.test(p)) return 'stay';
     return 'wedding';
   }
 
@@ -137,16 +154,17 @@
     if (d.querySelector('.enq-fab')) return;
     var kind = pageKind();
     var here = d.getElementById('enquire') && d.querySelector('#enquire form[data-form]');
-    var target = here ? '#enquire' : ({ corporate: '/corporate#enquire', stay: '/residences#enquire' }[kind] || '/weddings#enquire');
-    var label = { corporate: 'Get a Proposal', stay: 'Plan a Stay' }[kind] || 'Check a Date';
+    var stayBook = kind === 'stay';
+    var target = stayBook ? bookingHref(BOOKING) : (here ? '#enquire' : ({ corporate: '/corporate#enquire', stay: '/residences#enquire' }[kind] || '/weddings#enquire'));
+    var label = stayBook ? 'Book a Stay' : ({ corporate: 'Get a Proposal', stay: 'Plan a Stay' }[kind] || 'Check a Date');
     var a = d.createElement('a');
     a.className = 'enq-fab'; a.href = target; a.textContent = label;
-    a.setAttribute('data-cta', kind + '_enquiry'); a.setAttribute('data-loc', 'floating_enquire');
+    a.setAttribute('data-cta', stayBook ? 'stay_booking' : kind + '_enquiry'); a.setAttribute('data-loc', 'floating_enquire');
     d.body.appendChild(a);
     setTimeout(function () { a.classList.add('in'); }, 900);
-    // Hide it while the enquiry form itself is on screen.
+    // Hide it while the enquiry form itself is on screen, except on stay pages where booking is the main action.
     var sec = d.getElementById('enquire');
-    if (sec && w.IntersectionObserver) new IntersectionObserver(function (es) {
+    if (!stayBook && sec && w.IntersectionObserver) new IntersectionObserver(function (es) {
       a.classList.toggle('away', es[0].isIntersecting);
     }, { threshold: 0.15 }).observe(sec);
   }
@@ -172,6 +190,7 @@
     if (a.hasAttribute('data-cta')) track('cta_click', { cta_type: a.getAttribute('data-cta'), cta_location: loc, cta_text: (a.textContent || '').trim().slice(0, 60) });
     if (a.tagName === 'A' && /wa\.me\//.test(a.getAttribute('href') || '')) track('whatsapp_click', { cta_location: loc, wa_type: a.getAttribute('data-wa') || 'general' });
     if (a.hasAttribute('data-brochure')) track('brochure_download', { file_name: a.getAttribute('data-brochure'), cta_location: loc });
+    if (a.tagName === 'A' && /booknow\.accelgroup\.asia\/book/.test(a.getAttribute('href') || '')) track('stay_booking_click', { cta_location: loc, residence: (new URL(a.href, location.href)).searchParams.get('residence') || 'any' });
   });
 
   // ---- Enquiry forms -------------------------------------------------------------
@@ -244,6 +263,7 @@
     waButton();
     enquireButton();
     tagWhatsApp();
+    tagBookingLinks();
     d.querySelectorAll('form[data-form]').forEach(initForm);
     d.querySelectorAll('.menu-panel a').forEach(function (x) { x.addEventListener('click', function () { x.closest('details').removeAttribute('open'); }); });
     consentBanner();
