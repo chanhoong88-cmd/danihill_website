@@ -23,8 +23,10 @@
 <script src="assets/site.js" defer></script>
 <script>
 /* Tracked hop for short links on social posts (e.g. danihill.my/wa1).
-   site.js has already saved the UTM tags; this logs the click and opens WhatsApp
-   with a reference code so the chat can be matched to the post. No personal data. */
+   site.js has already saved the UTM tags; this logs the arrival and opens WhatsApp
+   with a reference code so the chat can be matched to the post. No personal data.
+   Arriving here is not a WhatsApp click, so it has its own event (social_wa_open).
+   Tapping the button is still logged as whatsapp_click by site.js. */
 document.addEventListener('DOMContentLoaded', function () {
   var q = new URLSearchParams(location.search);
   var type = (q.get('t') || 'wedding').toLowerCase();
@@ -41,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var url = 'https://wa.me/60193202093?text=' + encodeURIComponent(msg + ' (Ref: ' + ref + '-' + short + ')');
   var a = document.getElementById('wa-go'); a.href = url;
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'whatsapp_click', cta_location: 'social_link', wa_type: type, link_ref: ref,
+  window.dataLayer.push({ event: 'social_wa_open', page: location.pathname, cta_location: 'social_link', wa_type: type, link_ref: ref,
     utm_source: q.get('utm_source') || '', utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '' });
   setTimeout(function () { location.replace(url); }, 700);
 });

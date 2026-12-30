@@ -41,9 +41,11 @@ Replies to the confirmation email go to the first `NOTIFY_EMAIL` address.
 | `enquiry_start` | First field touched in a form | form_type |
 | `wedding_enquiry_submit` | Server confirmed the enquiry was saved | guest_band, event_month, stay_interest |
 | `viewing_request_submit` | Server confirmed the request was saved | slot_type, attending |
+| `corporate_enquiry_submit` | Server confirmed the enquiry was saved | guest_band, event_month, event_format, stay_interest |
 | `stay_enquiry_submit` | Server confirmed the enquiry was saved | residence, purpose, guest_band |
 | `generate_lead` | Any form saved (all form types) | form_type, lead_source |
 | `whatsapp_click` | Any WhatsApp link clicked | cta_location, wa_type |
+| `social_wa_open` | A short link from a social post (e.g. /wa1) opened /chat; arrival only, not a click | cta_location, wa_type, link_ref |
 | `brochure_download` | Rates and packages link opened | file_name, cta_location |
 | `stay_booking_click` | Direct overnight-stay booking link opened | cta_location, residence |
 
@@ -57,8 +59,9 @@ booking-link click is not a confirmed overnight stay.
 2. Paste the container ID into `GTM_ID` at the top of `assets/site.js`.
 3. Create a Custom Event trigger for each event name above, and a GA4 Event tag for each, passing the
    listed parameters as event parameters.
-4. In GA4, mark only `wedding_enquiry_submit`, `viewing_request_submit` and `stay_enquiry_submit` as key events.
-5. For Google Ads and Meta, fire their conversion/Lead tags only on the three submit events.
+4. In GA4, mark `wedding_enquiry_submit`, `viewing_request_submit`, `stay_enquiry_submit`, `corporate_enquiry_submit` and
+   `whatsapp_click` as key events. Do not also mark `whatsapp_click_2609`: it copies `whatsapp_click` and counts it twice.
+5. For Google Ads and Meta, fire their conversion/Lead tags only on the four submit events.
 6. Consent Mode v2: denied by default for EEA, UK and Switzerland (opt-in); granted by default elsewhere, with Decline in the banner. Tags should respect consent (GTM built-in consent checks).
 
 ## 4. Attribution
